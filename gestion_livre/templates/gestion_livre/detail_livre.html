@@ -1,0 +1,52 @@
+{% extends 'gestion_livre/base.html' %}
+
+{% block title %}Détail : {{ livre.titre }}{% endblock %}
+
+{% block content %}
+
+    <h1>{{ livre.titre }}</h1>
+
+    <p><strong>Auteur :</strong> {{ livre.auteur }}</p>
+    <p><strong>ISBN :</strong> {{ livre.isbn|default:"Non renseigné" }}</p>
+
+    <h3>Statut actuel</h3>
+    {% if livre.est_disponible %}
+        <p class="status-dispo"><strong>Disponible</strong></p>
+        <a href="{% url 'emprunter_livre' livre.pk %}" class="btn btn-success">Emprunter ce livre</a>
+    {% else %}
+        <p class="status-emprunte"><strong>Emprunté actuellement</strong></p>
+        <a href="{% url 'retourner_livre' livre.pk %}" class="btn btn-primary">Marquer comme retourné</a>
+    {% endif %}
+
+    <h3>Historique des emprunts</h3>
+    {% if livre.emprunts.all %}
+    <table>
+        <tr>
+            <th>Date emprunt</th>
+            <th>Date retour</th>
+            <th>Statut</th>
+        </tr>
+        {% for e in livre.emprunts.all|dictsortreversed:"date_emprunt" %}
+        <tr>
+            <td>{{ e.date_emprunt }}</td>
+            <td>{{ e.date_retour|default:"Pas encore retourné" }}</td>
+            <td>
+                {% if e.date_retour is None %}
+                    <span class="status-emprunte">En cours</span>
+                {% else %}
+                    <span class="status-dispo">Retourné</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+        <p>Aucun emprunt pour ce livre pour le moment.</p>
+    {% endif %}
+
+    <br><br>
+    <a href="{% url 'liste_livres' %}">← Retour à la liste</a> |
+    <a href="{% url 'modifier_livre' livre.pk %}">Modifier</a> |
+    <a href="{% url 'supprimer_livre' livre.pk %}">Supprimer</a>
+
+{% endblock %}

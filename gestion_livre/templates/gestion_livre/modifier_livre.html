@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Modifier le livre : {{ livre.titre }}</title>
+</head>
+<body>
+    <h1>Modifier le livre</h1>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <p>
+            <label>Titre :</label><br>
+            <input type="text" name="titre" value="{{ livre.titre }}" required style="width: 400px;">
+        </p>
+
+        <p>
+            <label>Auteur :</label><br>
+            <input type="text" name="auteur" value="{{ livre.auteur }}" required style="width: 400px;">
+        </p>
+
+        <p>
+            <label>ISBN :</label><br>
+            <input type="text" name="isbn" value="{{ livre.isbn|default:'' }}" style="width: 400px;">
+        </p>
+
+        <br>
+        <button type="submit">Enregistrer les modifications</button>
+    </form>
+
+    <br>
+    <a href="{% url 'detail_livre' livre.pk %}">Annuler et retour au détail</a> |
+    <a href="{% url 'liste_livres' %}">Retour à la liste</a>
+</body>
+</html>

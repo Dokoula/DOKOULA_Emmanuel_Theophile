@@ -1,0 +1,9 @@
+<h1>Ajouter un livre</h1>
+<form method="post">
+    {% csrf_token %}
+    <p>Titre : <input type="text" name="titre" required></p>
+    <p>Auteur : <input type="text" name="auteur" required></p>
+    <p>ISBN : <input type="text" name="isbn"></p>
+    <button type="submit">Enregistrer</button>
+</form>
+<a href="{% url 'liste_livres' %}">Retour</a>

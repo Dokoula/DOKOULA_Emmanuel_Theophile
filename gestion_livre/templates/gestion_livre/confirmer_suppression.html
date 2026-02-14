@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Confirmer la suppression</title>
+</head>
+<body>
+    <h1>Supprimer le livre ?</h1>
+
+    <p>Êtes-vous sûr de vouloir supprimer le livre suivant :</p>
+
+    <h3>{{ livre.titre }} — {{ livre.auteur }}</h3>
+    {% if livre.isbn %}
+        <p>ISBN : {{ livre.isbn }}</p>
+    {% endif %}
+
+    <br>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" style="background: #d32f2f; color: white; padding: 10px 20px;">Oui, supprimer</button>
+    </form>
+
+    <br>
+    <a href="{% url 'detail_livre' livre.pk %}">Non, annuler</a> |
+    <a href="{% url 'liste_livres' %}">Retour à la liste</a>
+</body>
+</html>
